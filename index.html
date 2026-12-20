@@ -153,6 +153,16 @@ input[type=date]{font:16px Figtree,system-ui,sans-serif;padding:9px 10px;min-hei
 .note{font-size:14px;color:var(--soft)}
 footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:3px solid var(--line)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-weight:700;border-radius:8px;z-index:9}
+.st .go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:40px;padding:8px 14px;border-radius:999px;background:#fff;color:#141018;font-weight:800;font-size:14px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.st{cursor:pointer;border-radius:12px;transition:background .15s}
+.st:hover,.st:focus-visible{background:rgba(255,255,255,.1)}
+.st:hover .go,.st:focus-visible .go,.st.cur .go{background:var(--gold);color:#141018}
+.st.cur h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.st.cur .dot{box-shadow:0 0 0 5px rgba(255,255,255,.35)}
+.phbar:hover span{text-decoration:underline}
+@media(min-width:901px){.st{padding:64px 10px 12px;margin-inline:-10px}.st .dot{left:10px}}
+@media(max-width:900px){.st{padding:8px 8px 22px 62px}}
+@media(prefers-reduced-motion:reduce){.st{transition:none}}
 </style>
 </head>
 <body>
@@ -206,7 +216,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:3p
  <div class="band metro">
   <div class="wrap">
    <h2>Curriculum</h2>
-   <p>Each phase adds one layer on top of the last, like a full-stack developer but for animated stories. Tap a phase to open it. Every phase page has the same parts: goal, watch and read, do, test, post.</p>
+   <p>Each phase adds one layer on top of the last, like a full-stack developer but for animated stories. Tap a phase card to open its lessons. Your current phase says "you are here". Every phase page has the same parts: goal, watch and read, do, test, post.</p>
    <div class="line" id="line"></div>
   </div>
  </div>
@@ -453,11 +463,12 @@ function dash(){
  const nxt=all.filter(x=>!st[x.id]).slice(0,4);
  $('next').innerHTML=nxt.length?nxt.map(box).join(''):'<li>Everything done. Premiere time.</li>';
  const cur=(nxt[0]||all[all.length-1]).p;$('cont').href='#'+cur.id;$('cont').textContent='Continue '+cur.n;
- $('phbars').innerHTML=phases.map(p=>{const n=pdone(p),t=p.items.length;return `<a class="phbar" href="#${p.id}"><span>${p.n}: ${p.t}</span><em>${n}/${t}</em><i><b style="width:${n/t*100}%"></b></i></a>`}).join('');
+ $('phbars').innerHTML=phases.map(p=>{const n=pdone(p),t=p.items.length;return `<a class="phbar" href="#${p.id}"><span>${p.n}: ${p.t}</span><em>${n}/${t} ›</em><i><b style="width:${n/t*100}%"></b></i></a>`}).join('');
  $('dpost').innerHTML='<b>'+cur.n+'</b><ul>'+cur.post.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 }
 function curr(){
- $('line').innerHTML=phases.map((p,i)=>{const n=pdone(p),t=p.items.length;return `<a class="st${n===t?' done':''}" href="#${p.id}"><span class="dot">${i+1}</span><span class="when">${p.w}</span><h3>${p.t}</h3><span class="d">${p.s}</span><span class="pc">${n}/${t} done</span></a>`}).join('');
+ const cur=phases.find(p=>pdone(p)<p.items.length);
+ $('line').innerHTML=phases.map((p,i)=>{const n=pdone(p),t=p.items.length,c=p===cur;return `<a class="st${n===t?' done':''}${c?' cur':''}" href="#${p.id}" aria-label="Open ${p.n}: ${p.t}"><span class="dot">${i+1}</span><span class="when">${p.w}${c?' · you are here':''}</span><h3>${p.t}</h3><span class="d">${p.s}</span><span class="pc">${n}/${t} done</span><span class="go">${n===t?'Review':c?(n?'Continue':'Start here'):'Open'} →</span></a>`}).join('');
 }
 function quizHTML(p){
  const s=sc[p.id]||{};
