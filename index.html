@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comic to animation roadmap</title>
+<meta name="description" content="A step-by-step roadmap from comic artist to 2D animator and animated storyteller: phases, weekly checklists, free tutorials and what to post on social media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120c1c);--ink:light-dark(#141018,#f3eefa);--soft:light-dark(#5a5363,#b9afc8);--sky:#3fa9e6;--pur:#6a2fa3;--red:#e3261f;--gold:#ffc83d;--panel:light-dark(#f4effa,#1d1430);--line:light-dark(#141018,#f3eefa);--lnk:light-dark(#5b23a0,#d2b4ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,7vw,72px)}h2{font-size:clamp(32px,4.6vw,50px)}h3{font-size:26px;margin-top:1em}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--lnk);font-weight:600}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--line)}
+nav .in{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);font-weight:600;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--pur)}
+.prog{height:8px;background:var(--panel)}.prog b{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+@media(prefers-reduced-motion:reduce){.prog b{transition:none}}
+
+.hero{background:var(--sky);color:#0d1630;padding:0;border-bottom:4px solid #0d1630}
+.hero .wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.hero figure{margin:0;border-right:4px solid #0d1630}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+.hero .txt{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.hero p{font-size:18px}
+.bubble{background:#fff;color:#0d1630;border:3px solid #0d1630;border-radius:22px;padding:14px 18px;font-weight:600;position:relative;margin-top:10px}
+.bubble:after{content:"";position:absolute;left:30px;top:-18px;border:8px solid transparent;border-bottom:10px solid #0d1630}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero figure{border-right:0;border-bottom:4px solid #0d1630}}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:14px}
+.rules div{background:var(--panel);padding:14px 16px;border-left:6px solid var(--pur)}
+.rules b{display:block;font-size:17px}
+
+.review .wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+.review figure{margin:0;border:4px solid var(--line);box-shadow:8px 8px 0 var(--pur)}
+.review figcaption{font-size:14px;color:var(--soft);padding:8px 10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.cols ul{margin:0;padding-left:1.1em}.cols li{margin-bottom:.45em}
+.tag{display:inline-block;font-weight:800;padding:2px 10px;border:2px solid var(--line);margin-bottom:8px}
+.tag.g{background:var(--gold);color:#141018}.tag.p{background:var(--pur);color:#fff;border-color:var(--pur)}
+@media(max-width:820px){.review .wrap{grid-template-columns:1fr}}
+
+.metro{background:var(--pur);color:#fff}
+.metro p{color:#efe6fb}
+.line{position:relative;margin-top:24px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.line:before{content:"";position:absolute;left:3%;right:3%;top:27px;height:10px;background:var(--gold);border-radius:6px}
+.st{position:relative;padding-top:64px;color:#fff;text-decoration:none;font-weight:400}
+.st .dot{position:absolute;top:12px;left:0;width:40px;height:40px;border-radius:50%;background:#fff;border:7px solid var(--gold);display:grid;place-items:center;color:#141018;font-weight:800;font-size:14px}
+.st h3{color:#fff;margin:0 0 2px;font-size:24px}
+.st .when{font-weight:800;color:var(--gold);font-size:14px}
+.st span.d{display:block;font-size:14.5px;color:#efe6fb}
+@media(max-width:900px){.line{grid-template-columns:1fr;gap:0}.line:before{left:15px;right:auto;top:20px;bottom:20px;width:10px;height:auto}.st{padding:4px 0 22px 62px}.st .dot{top:2px}}
+
+.phase{border-top:4px solid var(--line)}
+.phase:nth-of-type(even){background:var(--panel)}
+.ph-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.ph-head .n{font-family:Bangers,Impact,sans-serif;font-size:26px;background:var(--red);color:#fff;padding:0 12px}
+.ph-head .w{font-weight:800;color:var(--pur)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0 6px}
+.meta div{border:2px solid var(--line);padding:12px 14px;background:var(--bg)}
+.meta b{display:block;font-size:14px;color:var(--soft);font-weight:800}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(18px,3vw,40px);margin-top:6px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+ul.links{padding-left:1.1em;margin:.3em 0}ul.links li{margin-bottom:.5em}
+.chk{list-style:none;padding:0;margin:.3em 0}
+.chk li{margin-bottom:6px}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:var(--bg);border:2px solid var(--line);cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--red)}
+.chk input:checked+span{text-decoration:line-through;color:var(--soft)}
+.chk .ms label{border-color:var(--pur);border-width:3px}
+.post{background:var(--gold);color:#141018;padding:14px 16px;margin-top:14px;border:3px solid #141018}
+.post b{font-size:17px}
+.post ul{margin:.3em 0 0;padding-left:1.1em}
+
+.social{background:#0d1630;color:#fff}
+.social p{color:#dfe6f7}.social a{color:#ffd774}
+.plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px}
+.plat{border:2px solid rgba(255,255,255,.5);padding:14px 16px;border-radius:12px}
+.plat h3{color:var(--gold);margin-top:0}
+.plat .r{font-weight:800;font-size:14px;color:#9fd4ff}
+.plat ul{padding-left:1.1em;margin:.3em 0 0}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.week div{background:rgba(255,255,255,.08);padding:12px 14px;border-radius:10px}
+.week b{color:var(--gold);display:block}
+.ideas{columns:2 280px;gap:30px;margin-top:8px;padding-left:1.1em}
+.ideas li{margin-bottom:.5em;break-inside:avoid}
+
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:18px}
+.job{border:3px solid var(--line);padding:16px 18px;background:var(--bg);box-shadow:6px 6px 0 var(--sky)}
+.job h3{margin-top:0;font-size:24px}
+.job ol{padding-left:1.2em;margin:.3em 0}
+.job .who{font-size:14px;color:var(--soft)}
+.fit{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:4px 0 10px}
+.fit i{display:block;height:10px;background:var(--panel);flex:1;border-radius:5px;overflow:hidden}
+.fit i b{display:block;height:100%;background:var(--red)}
+
+.daily{background:var(--sky);color:#0d1630}
+.daily ol{padding-left:1.2em;font-size:17px}.daily li{margin-bottom:.6em;max-width:70ch}
+.ai{background:var(--panel)}
+.k{font-family:Bangers,Impact,sans-serif;font-size:clamp(26px,3.6vw,38px);color:var(--pur);line-height:1.1;max-width:30ch}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);border-top:3px solid var(--line)}
+button.reset{font:inherit;font-size:14px;padding:10px 14px;min-height:44px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="wrap">
+  <figure><img src="cover.webp" alt="Coursemates cover: the cast taking a selfie at the National University gate"></figure>
+  <div class="txt">
+   <h1>From still pages to moving scenes</h1>
+   <p>Your step-by-step roadmap from comic artist to animated storyteller: someone who can draw it, move it, board it, rig it and direct it. About 30 weeks, six phases, all with free tools.</p>
+   <div class="bubble">Drawing the character is level one. Making that character act is where studios, brands and series pay.</div>
+  </div>
+ </div>
+</section>
+
+<nav><div class="in" id="nav"><a href="#start">How to use this</a><a href="#review">Where you are</a><a href="#path">The path</a><a href="#p1">Phase 1</a><a href="#p2">Phase 2</a><a href="#p3">Phase 3</a><a href="#p4">Phase 4</a><a href="#p5">Phase 5</a><a href="#p6">Phase 6</a><a href="#social">Social media</a><a href="#careers">Getting paid</a><a href="#daily">Daily rules</a></div><div class="prog"><b id="bar"></b></div></nav>
+
+<section class="band" id="start">
+ <div class="wrap">
+  <h2>How to use this page</h2>
+  <p>Go phase by phase. Tick each box as you finish it: your ticks save on this device, and the red bar at the top fills up as you go. Every phase ends with a check-in with Bala before you move on. You are free to explore more tutorials than the ones listed, but finish the listed steps first.</p>
+  <div class="rules">
+   <div><b>Use your own characters</b>Every exercise uses the Coursemates cast, so practice is also content.</div>
+   <div><b>Post while you learn</b>Each phase has a "post this" box. Progress in public is what gets you found.</div>
+   <div><b>Krita first</b>It's free with no frame limit. New software only when a phase asks for it.</div>
+   <div><b>Finish, then polish</b>A finished rough clip teaches more than a perfect one you never finish.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band review phase" id="review">
+ <div class="wrap">
+  <figure><img src="ch3p4.webp" alt="Coursemates E-Tests page: crowd outside the e-centre, a bump, and an angry marshal"><figcaption>Coursemates, “E-Tests” page</figcaption></figure>
+  <div>
+   <h2>Where you are now: solid mid-level</h2>
+   <p>This isn't beginner work. The E-Tests page shows you can stage a scene, keep a cast consistent across chapters and make a page read in the right order. You're already good enough for paid comics, webtoons, children's books, brand mascots and storyboards.</p>
+   <div class="cols">
+    <div><span class="tag g">Already strong</span><ul>
+     <li><b>Backgrounds and perspective</b>, like the e-centre with the crowd and wires</li>
+     <li><b>Panel flow</b>: wide shot, the bump, the reaction close-up. That's film language already</li>
+     <li><b>Local truth</b>: TETFund sign, e-test queue, the marshal and the cap</li>
+     <li><b>Lettering and SFX</b> that never cover faces</li>
+     <li><b>Nine characters</b> who stay on-model</li>
+    </ul></div>
+    <div><span class="tag p">Level up next</span><ul>
+     <li><b>Faces</b>: several characters share the same eyes and nose. Vary face shapes</li>
+     <li><b>Expressions</b>: most faces sit at calm or annoyed. Animation needs big acting</li>
+     <li><b>Light</b>: one clear light source, shadow and rim light on skin</li>
+     <li><b>Hands</b>: they carry most of the acting</li>
+     <li><b>Line weight</b>: thick outside, thin inside, so figures pop</li>
+    </ul></div>
+   </div>
+   <p style="margin-top:12px">These are covered by the drawing drills in Phase 3, which you keep up alongside everything else.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band metro" id="path">
+ <div class="wrap">
+  <h2>The path at a glance</h2>
+  <p>Each phase adds one layer on top of the last, like a full-stack developer but for animated stories. Timings assume about 2 to 3 focused hours a day. Tap a station to jump to it.</p>
+  <div class="line" id="line"></div>
+ </div>
+</section>
+
+<div id="phases"></div>
+
+<section class="band social" id="social">
+ <div class="wrap">
+  <h2 style="color:#fff">Social media: what to post and where</h2>
+  <p>Moving work gets far more reach than still art, and studios and brands find artists through their posts, not their CVs. Treat posting as part of the course, not a distraction. One rule: learning block first, posting and scrolling after.</p>
+  <h3 style="color:#fff">Set up once (Week 1)</h3>
+  <ul class="chk" id="setup"></ul>
+  <div class="plats" id="plats"></div>
+  <h3 style="color:#fff">Your weekly rhythm</h3>
+  <div class="week" id="week"></div>
+  <h3 style="color:#fff">Post ideas that work for you</h3>
+  <ul class="ideas" id="ideas"></ul>
+ </div>
+</section>
+
+<section class="band" id="careers">
+ <div class="wrap">
+  <h2>Getting paid: six lanes, and the steps into each</h2>
+  <p>Pick one money lane early, so you keep earning, and one growth lane to build towards. The bar shows how close each lane is to what you can already do.</p>
+  <div class="jobs" id="jobs"></div>
+  <p class="who" style="margin-top:16px">Studio names are examples of who works in this space in Nigeria and Africa, not open roles. Check their current hiring before reaching out. For dollar payments from foreign clients, set up a dollar account (Grey, Cleva or Payoneer).</p>
+ </div>
+</section>
+
+<section class="band ai">
+ <div class="wrap">
+  <h2>About AI</h2>
+  <p class="k">AI makes pretty clips. Clients pay for characters that stay the same, act on cue and serve a story.</p>
+  <p>Still art is the layer AI threatens most. Animation is safer, not because AI can't move images, but because it still struggles to keep a character consistent across an episode, time a joke, match a voice line or take a director's notes. That's what this roadmap trains. Learn AI tools last, in Phase 6, as helpers for backgrounds, clean-up and quick tests, once you can tell good motion from bad. Keep the character design, key poses, acting and story in your own hands.</p>
+ </div>
+</section>
+
+<section class="band daily" id="daily">
+ <div class="wrap">
+  <h2>The daily discipline protocol</h2>
+  <ol>
+   <li><b>The focus window.</b> 2 to 3 hours a day. Phone in another room or on airplane mode. Only Krita and the tutorial open.</li>
+   <li><b>30 minutes of drawing drills first.</b> Faces, hands, expressions or light, from Phase 3's list, every day from Week 1.</li>
+   <li><b>Make, don't just watch.</b> For every hour of tutorial, spend at least two hours animating.</li>
+   <li><b>Post after, not during.</b> Export, post, reply to comments, then close the apps.</li>
+   <li><b>Show your work.</b> Every Sunday, send Bala what you made that week, what worked and what broke.</li>
+  </ol>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+  <span>Comic art: Coursemates. Ticks save only in this browser on this device.</span>
+  <button class="reset" id="reset" type="button">Clear all ticks</button>
+ </div>
+</footer>
+
+<script>
+{
+const YT='https://www.youtube.com/results?search_query=';
+const q=s=>YT+encodeURIComponent(s);
+const L=(u,t,d)=>({u,t,d});
+
+const phases=[
+ {id:'p1',n:'Phase 1',t:'Animation basics in Krita',w:'Weeks 1 to 4',dot:'1',s:'Bouncing ball to first character move',
+  goal:'Learn how movement works: timing, spacing, squash and stretch. Get comfortable with Krita\'s timeline, onion skin and MP4 export.',
+  tool:'Krita (what you already use). Turn on the timeline, onion skin and animation curves dockers.',
+  focus:'Download the tutorial videos you need for the week ahead, then work with no browser open.',
+  links:[L('https://docs.krita.org/en/user_manual/animation.html','Krita manual: Animation','Official step-by-step guide to the timeline, onion skin and rendering to MP4.'),
+   L('https://www.youtube.com/watch?v=uDqjIdI4bF4','12 Principles of Animation (Alan Becker, full series)','The best free intro to the rules every animator uses. Watch one principle a day.'),
+   L('https://www.youtube.com/@HowardWimshurst','Howard Wimshurst Animation','Clear, practical 2D animation lessons from a working animator.'),
+   L(q('krita animation tutorial for beginners'),'Search: Krita animation for beginners','Pick any recent one and follow along click by click.')],
+  tasks:['Week 1: Set up Krita for animation: timeline, onion skin, FFmpeg render. Export one test MP4','Week 1: Bouncing ball (24 fps, then 12 fps on twos). Compare the feel','Week 2: Ball with squash and stretch, then a heavy bowling ball vs a light beach ball','Week 2: Pendulum and a swinging tail or scarf (overlapping action)','Week 3: Flour sack jump: show weight and emotion with no face','Week 3: Head turn of one Coursemates character, with a blink','Week 4: A 3 second shot: a character looks up, notices something, reacts'],
+  ms:'Check-in with Bala: show all your Phase 1 clips before Phase 2',
+  post:['Post the bouncing ball side by side with the squash-and-stretch version: "Week 1 of learning animation"','Post the Week 4 reaction shot as your first character animation']},
+ {id:'p2',n:'Phase 2',t:'Motion comics: Coursemates moves',w:'Weeks 5 to 8',dot:'2',s:'Your comic pages, with camera, voice and sound',
+  goal:'Turn your existing pages into short animated episodes with camera moves, parallax, blinks, mouth flaps, voices and sound. This is the fastest skill to sell to brands.',
+  tool:'Krita to split panels into layers and draw small moving parts. DaVinci Resolve (free) to move the camera, add sound and edit.',
+  focus:'Record voices in a quiet room in one session. Phone audio is fine to start.',
+  links:[L('https://www.youtube.com/@CaseyFaris','Casey Faris','The friendliest DaVinci Resolve teacher. Start with his beginner editing videos.'),
+   L(q('davinci resolve parallax 2.5D effect tutorial'),'Search: Resolve parallax / 2.5D effect','How to make flat layers feel deep when the camera moves.'),
+   L(q('motion comic tutorial'),'Search: motion comic tutorial','See how others cut panels into layers and animate them.'),
+   L('https://www.youtube.com/@StudioBinder','StudioBinder','Shot types and camera moves explained. You use these on every panel.')],
+  tasks:['Week 5: Install DaVinci Resolve and finish a beginner editing tutorial','Week 5: Split the E-Tests page into layers: background, each character, speech','Week 6: Add camera moves: slow push-in on the e-centre, a shake on "GBAM", a cut to the marshal','Week 6: Animate blinks, the bump and the marshal\'s angry mouth in Krita','Week 7: Record voices (ask friends), add footsteps, crowd noise and a hit sound','Week 7: Edit it into a 30 to 45 second vertical video (9:16)','Week 8: Do a second motion comic from another Coursemates page, faster this time'],
+  ms:'Check-in with Bala: watch both episodes together and agree which one to post first',
+  post:['Before vs after: the still page, then the animated version. This format travels well','Post Episode 1 on Instagram, TikTok and YouTube Shorts on the same day']},
+ {id:'p3',n:'Phase 3',t:'Acting, lip sync and drawing upgrades',w:'Weeks 9 to 14',dot:'3',s:'Characters that act and talk',
+  goal:'Make characters feel alive: expressions, lip sync, walk cycles, acting. At the same time, fix the drawing gaps: faces, hands, light and line weight.',
+  tool:'Krita (import an audio track into the timeline for lip sync). Mirror and phone camera for acting reference.',
+  focus:'Film yourself acting the line first, then animate from the video. Every pro does this.',
+  links:[L('https://www.youtube.com/@TonikoPantoja','Toniko Pantoja','Short, sharp tips on acting, timing and making animation feel alive.'),
+   L('https://www.youtube.com/@ProkoTV','Proko','Anatomy, faces, hands and figure drawing. Use it for the daily drills.'),
+   L('https://www.youtube.com/@SinixDesign','Sinix Design','Faces, expressions, light and colour for illustrators. Great for the shading upgrade.'),
+   L(q('2d lip sync mouth chart animation tutorial'),'Search: 2D lip sync mouth chart','How to break a voice line into mouth shapes.'),
+   L(q('2d walk cycle animation tutorial'),'Search: 2D walk cycle','Follow one start to finish.')],
+  tasks:['Week 9: Expression sheet: 12 emotions for each of 3 main characters','Week 9: Daily drill: 20 hands a day this week (Proko)','Week 10: Lip sync one line from the marshal using a mouth chart','Week 10: Repaint one Coursemates panel with one light source, shadow and rim light','Week 11: Walk cycle for one character, then the same walk in a different mood','Week 12: Acting shot (5 to 8 s): a character checks their result and reacts','Week 13: Two characters talking: one speaks, one reacts','Week 14: Fix the same-face problem: redesign 3 faces with different shapes, then animate one of them'],
+  ms:'Check-in with Bala: compare a Week 9 drawing with a Week 14 drawing',
+  post:['Expression sheets as carousels on Instagram and threads on X','Your acting shot with your filmed reference side by side: people love seeing the process']},
+ {id:'p4',n:'Phase 4',t:'Storyboards and animatics',w:'Weeks 15 to 18',dot:'4',s:'The skill closest to comics, and one that pays',
+  goal:'Plan films and ads in shots, the way agencies and studios do. Your comic panels already do this, so this is the quickest new job you can land.',
+  tool:'Krita for the boards. DaVinci Resolve to time them into an animatic with voice and music.',
+  focus:'Rough and fast: boards are for clarity, not beauty. Aim for 1 to 2 minutes per panel.',
+  links:[L('https://www.youtube.com/@StudioBinder','StudioBinder','Search their channel for storyboarding and shot lists.'),
+   L(q('storyboard artist tutorial animatic'),'Search: storyboarding and animatics','How storyboard artists turn a script into timed shots.'),
+   L('https://www.youtube.com/@NewFramePlus','New Frame Plus','Breaks down why great animation works. Great for training your eye.')],
+  tasks:['Week 15: Copy the storyboard of a 30 second scene you love, shot for shot','Week 16: Write a 30 second ad idea for a real Nigerian brand (a bank, a food app, a telco)','Week 16: Storyboard it in 12 to 20 panels','Week 17: Turn it into an animatic with a voice track and music','Week 18: Storyboard the next Coursemates episode before animating anything'],
+  ms:'Check-in with Bala: pitch the ad animatic to him like a client would hear it',
+  post:['Storyboard to final shot comparisons','"How I\'d animate an ad for [brand]": tag the brand. This is how brands find you']},
+ {id:'p5',n:'Phase 5',t:'Rigging and cut-out animation',w:'Weeks 19 to 24',dot:'5',s:'Animate faster, for series and paid work',
+  goal:'Build a character out of parts so you can animate long scenes fast. Studios use cut-out rigs on TV series. Choose one track; you don\'t need all three.',
+  tool:'Pick one: OpenToonz (free, 2D cut-out), Blender Grease Pencil (free, 2D drawing in a 3D scene) or Live2D (free version, for VTuber-style avatars).',
+  focus:'Laptop check: Blender wants 16 GB RAM and a decent graphics card. If yours struggles, take OpenToonz or Live2D.',
+  links:[L('https://opentoonz.github.io/e/','OpenToonz','Free studio-grade 2D software. The site links to the manual and tutorials.'),
+   L('https://www.youtube.com/@BlenderOfficial','Blender (official)','Search the channel for Grease Pencil to see 2D animation inside Blender.'),
+   L('https://docs.live2d.com/en/','Live2D manual','Official tutorials for rigging an illustration so it moves.'),
+   L(q('opentoonz cut out rig tutorial'),'Search: OpenToonz cut-out rig','Step-by-step rigging.'),
+   L(q('live2d beginner tutorial vtuber model'),'Search: Live2D beginner','From one illustration to a moving avatar.')],
+  tasks:['Week 19: Choose your track and install it','Week 19: Redraw one Coursemates character in separate parts (head, torso, arms, hands, mouths)','Week 20 to 21: Rig the character and test head turns, arm moves and mouth swaps','Week 22: Animate a 10 second talking shot with the rig','Week 23: Rig a second character','Week 24: A 20 second dialogue scene using both rigs'],
+  ms:'Check-in with Bala: compare how long the rigged scene took against hand-drawn',
+  post:['Rig breakdown videos: parts exploded, then moving. Very popular with other artists','Live2D track: offer 2 discounted avatars to streamers to build reviews']},
+ {id:'p6',n:'Phase 6',t:'Direct: first episode and demo reel',w:'Weeks 25 to 30',dot:'6',s:'Run the whole pipeline yourself',
+  goal:'Make one complete Coursemates episode from script to sound, cut your demo reel and start pitching. Add AI tools here as helpers, not as the artist.',
+  tool:'Everything so far: Krita, Resolve, your rig software. Optional AI helpers for background passes, upscaling and quick tests.',
+  focus:'Plan it like a studio: script, board, animatic, animation, sound, edit. Lock each step before the next.',
+  links:[L('https://www.youtube.com/@AlanBeckerTutorials','Alan Becker Tutorials','Revisit for polish and timing once you\'re working on the episode.'),
+   L(q('animation demo reel tips'),'Search: animation demo reel tips','What studios want to see in the first 10 seconds.'),
+   L('https://www.artstation.com/','ArtStation','Where studios look for artists. Put your reel and best pieces here.')],
+  tasks:['Week 25: Script a 60 to 90 second Coursemates episode','Week 26: Storyboard and animatic','Week 27 to 28: Animate (mix of hand-drawn, rigged and motion comic shots)','Week 29: Voices, sound, music, final edit. Export in 1080 by 1920 and 1920 by 1080','Week 30: Cut a 45 to 60 second demo reel: best shot first, your name and contact at the end','Week 30: Send it to 10 studios, agencies or brands (see Getting paid)'],
+  ms:'Final check-in: premiere the episode with Bala, then post it everywhere',
+  post:['Premiere the episode on YouTube (full) and as a vertical cut on Instagram and TikTok','Pin the demo reel on every profile']}
+];
+
+const setup=['Use one handle on Instagram, TikTok, X and YouTube (for example yourname.animates)','Bio: "Comic artist and animator | Creator of Coursemates | DMs open for commissions" plus one link','Make a free link page or ArtStation profile with your best 6 pieces','Turn on Krita\'s Recorder docker so every drawing also makes a timelapse','Follow 30 animators and Nigerian studios; turn on notifications for 5 you admire'];
+
+const plats=[
+ {n:'Instagram',r:'Main home for your work',i:['Reels for every animation, carousels for expression sheets and comic pages','Post 3 times a week','Use 3 to 5 tags: #2danimation #krita #nigerianartist #africanart #animation']},
+ {n:'TikTok',r:'Biggest reach for new people',i:['Same vertical videos as Instagram, posted on the same day','Process and before/after clips do best here','Use trending sounds on light, funny Coursemates moments']},
+ {n:'X (Twitter)',r:'Where artists and studios hang out',i:['Post finished clips plus short process threads','Join #PortfolioDay events and art challenges','Reply to animators you admire; many studio jobs are shared here']},
+ {n:'YouTube',r:'Shorts now, episodes later',i:['Repost reels as Shorts from Phase 2','Full Coursemates episodes go here from Phase 6','Long-form later: "I animated my own comic" style videos']},
+ {n:'LinkedIn',r:'For agencies and brands',i:['Once a month: post your best piece and what you learned','Connect with creative directors at Lagos agencies','Important from Phase 4, when you start pitching ads']}
+];
+const week=[{d:'Monday',t:'Process clip or timelapse'},{d:'Wednesday',t:'Finished piece of the week'},{d:'Friday',t:'Before/after or a funny Coursemates moment'},{d:'Daily',t:'15 minutes replying and commenting on other artists, after your learning block'}];
+const ideas=['Still panel vs animated panel, side by side','"Week 7 vs Week 1 of learning animation"','Coursemates characters reacting to real campus moments: e-tests, results, hostel light, NEPA','Animate a trending Nigerian audio or skit line with your characters','Timelapse of drawing one panel, sped up to 15 seconds','Expression sheet: "which one are you on exam day?"','Rig breakdown: parts flying apart, then the character talking','Storyboard to final shot','Character intros: one short reel per Coursemates character','Ask followers to pick what a character does next, then animate the winner'];
+
+const jobs=[
+ {t:'Storyboard artist',f:90,ph:'From Phase 4',d:'Comics and storyboards are the same skill. Agencies, music video and film directors, and animation studios all need boards.',st:['Finish the Phase 4 ad animatic','Put 3 storyboard sequences on ArtStation','Message 10 Lagos ad agencies and music video directors with the animatic','Offer one discounted job to get a credit and a review'],who:'Lagos ad agencies, Nollywood and music video directors, remote studios.'},
+ {t:'Motion comics and brand explainers',f:80,ph:'From Phase 2',d:'Fastest money lane. Brands, fintechs and edtechs want short animated stories for social.',st:['Make one 30 second sample for a made-up product','Price per second of finished video, not per hour','DM 20 Nigerian startups and brands with the sample','Ask every client for a testimonial and permission to post the work'],who:'Nigerian startups and brands, agencies, creators.'},
+ {t:'Comic and webtoon artist',f:100,ph:'Now',d:'What you already do. Keep it as base income while learning, but don\'t let it be the ceiling.',st:['Keep publishing Coursemates','Post a pinned "commissions open" price list','Pitch Comic Republic and Kugali when you have a finished chapter set'],who:'Comic Republic, Kugali, Webtoon, Tapas, brand comics.'},
+ {t:'2D animator at a studio',f:55,ph:'From Phase 6',d:'Character animation on series, films and ads. Junior roles often start as in-between or clean-up artist.',st:['Finish the demo reel','Apply for in-between and clean-up roles too, not only animator','Follow Lagos studios like Anthill and Spoof! Animation, plus remote studios','Re-send your reel every 3 months with new work'],who:'Anthill, Spoof! Animation, Kugali, remote studios abroad.'},
+ {t:'Live2D or game animator',f:50,ph:'From Phase 5',d:'Rig an illustration so it moves: VTuber avatars or 2D game characters. Remote and paid in dollars.',st:['Take the Live2D track in Phase 5','Make 2 sample avatars','Offer 2 discounted commissions to streamers for reviews','List on Fiverr and VGen with your samples'],who:'VTubers and streamers, indie game studios.'},
+ {t:'Own IP and channel',f:40,ph:'Phase 6 onwards',d:'Coursemates as an animated series. Slow at first, but it gets you noticed by studios and brands and it compounds.',st:['One episode a month after Phase 6','Grow an email or WhatsApp list of fans','Brand deals: student brands, banks and telcos fit the campus audience'],who:'Audience, brand deals, licensing.'}
+];
+
+let st={};try{st=JSON.parse(localStorage.getItem('c2a')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('c2a',JSON.stringify(st))}catch(e){}};
+const box=(id,txt,ms)=>`<li${ms?' class="ms"':''}><label><input type="checkbox" id="${id}"${st[id]?' checked':''}><span>${ms?'<b>Milestone:</b> ':''}${txt}</span></label></li>`;
+
+document.getElementById('line').innerHTML=phases.map(p=>`<a class="st" href="#${p.id}"><span class="dot">${p.dot}</span><span class="when">${p.w}</span><h3>${p.t}</h3><span class="d">${p.s}</span></a>`).join('');
+
+document.getElementById('phases').innerHTML=phases.map(p=>`<section class="band phase" id="${p.id}"><div class="wrap">
+ <div class="ph-head"><span class="n">${p.n}</span><span class="w">${p.w}</span></div>
+ <h2>${p.t}</h2>
+ <div class="meta"><div><b>Goal</b>${p.goal}</div><div><b>Main tool</b>${p.tool}</div><div><b>Focus tip</b>${p.focus}</div></div>
+ <div class="grid2">
+  <div><h3>Checklist</h3><ul class="chk">${p.tasks.map((t,i)=>box(p.id+'-'+i,t)).join('')}${box(p.id+'-ms',p.ms,1)}</ul></div>
+  <div><h3>Watch and read</h3><ul class="links">${p.links.map(l=>`<li><a href="${l.u}" target="_blank" rel="noopener">${l.t}</a><br>${l.d}</li>`).join('')}</ul>
+  <div class="post"><b>Post this phase</b><ul>${p.post.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+ </div></div></section>`).join('');
+
+document.getElementById('setup').innerHTML=setup.map((t,i)=>box('s-'+i,t)).join('');
+document.getElementById('plats').innerHTML=plats.map(p=>`<div class="plat"><h3>${p.n}</h3><div class="r">${p.r}</div><ul>${p.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('week').innerHTML=week.map(w=>`<div><b>${w.d}</b>${w.t}</div>`).join('');
+document.getElementById('ideas').innerHTML=ideas.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><h3>${j.t}</h3><div class="fit">How close <i><b style="width:${j.f}%"></b></i> ${j.ph}</div><p>${j.d}</p><b>Steps in</b><ol>${j.st.map(x=>`<li>${x}</li>`).join('')}</ol><div class="who"><b>Who pays:</b> ${j.who}</div></div>`).join('');
+
+const all=()=>document.querySelectorAll('.chk input');
+const upd=()=>{const a=[...all()];document.getElementById('bar').style.width=(a.filter(x=>x.checked).length/a.length*100)+'%'};
+document.addEventListener('change',e=>{if(e.target.matches('.chk input')){st[e.target.id]=e.target.checked;save();upd()}});
+document.getElementById('reset').addEventListener('click',()=>{const b=document.getElementById('reset');if(b.dataset.sure){st={};save();all().forEach(x=>x.checked=false);upd();b.textContent='Clear all ticks';delete b.dataset.sure}else{b.dataset.sure=1;b.textContent='Tap again to clear everything'}});
+upd();
+}
+</script>
+</body>
+</html>
