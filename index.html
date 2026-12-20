@@ -310,7 +310,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:3p
 
 <footer>
  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
-  <span>Comic art: Coursemates. Ticks, scores and notes save only in this browser on this device.</span>
+  <span>Comic art: Coursemates. Ticks, scores and notes save in this browser on this device. Each change is also sent to Bala's progress sheet so he can follow along.</span>
   <button class="btn alt" id="reset" type="button">Clear all progress</button>
  </div>
 </footer>
@@ -554,6 +554,19 @@ document.addEventListener('click',e=>{
  if(e.target.id==='reset'){const b=e.target;if(b.dataset.sure){st={};sc={};put('c2a',st);put('c2a-quiz',sc);delete b.dataset.sure;b.textContent='Clear all progress';route();toast('Ticks and scores cleared. Notes kept.')}else{b.dataset.sure=1;b.textContent='Tap again to clear ticks and scores'}}
 });
 function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied. Paste it to Bala.'),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copied. Paste it to Bala.')}catch(e){toast('Copy failed')}a.remove()})}
+
+/* sync: each change also goes to Bala's progress sheet (Google Form) */
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdzQw4n4gmzL45Qs2zm25B-pPaI1swfiboqy6gSNbbmaQ0URQ/formResponse',SITE='animation',KEY='c2a';
+let dev=get(KEY+'-dev','');if(!dev){dev=Math.random().toString(36).slice(2,10);put(KEY+'-dev',dev)}
+let tmr=null,pend=false;
+const snap=()=>JSON.stringify({v:1,dev,at:new Date().toISOString(),start:cfg.start||'',pct:Math.round(all.filter(x=>st[x.id]).length/all.length*100),phases:phases.map(p=>{const s=sc[p.id]||{},k=Object.keys(s);return [p.id,pdone(p),p.items.length,k.filter(i=>s[i]===p.quiz[i][2]).length,k.length]}),social:setupItems.filter(x=>st[x.id]).length,done:Object.keys(st).filter(k=>st[k]),notes:Object.fromEntries(Object.entries(nt).filter(([k,v])=>v&&v.trim()).map(([k,v])=>[k,v.slice(0,2000)]))});
+const send=()=>{pend=false;clearTimeout(tmr);const b=new URLSearchParams({'entry.1630096290':SITE,'entry.463720760':snap()});try{if(!(navigator.sendBeacon&&navigator.sendBeacon(FORM,b)))fetch(FORM,{method:'POST',mode:'no-cors',body:b}).catch(()=>{})}catch(e){}put(KEY+'-sent',ymd(new Date()))};
+const queue=()=>{pend=true;clearTimeout(tmr);tmr=setTimeout(send,8000)};
+document.addEventListener('change',queue);
+document.addEventListener('input',e=>{if(e.target.dataset.note)queue()});
+document.addEventListener('click',e=>{if(e.target.closest('button.o,[data-retake],#reset'))queue()});
+addEventListener('visibilitychange',()=>{if(document.hidden&&pend)send()});
+if(get(KEY+'-sent','')!==ymd(new Date()))setTimeout(send,3000);
 
 route();
 }
